@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1439">
+  <title>星愿物语 · 星海回响</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="glint" x2=".7" y2="1"><stop stop-color="#fffef0"/><stop offset=".5" stop-color="#ffdf8c"/><stop offset="1" stop-color="#c28136"/></linearGradient>
+    <symbol id="compass" viewBox="0 0 60 60">
+      <g fill="none" stroke="url(#glint)" stroke-width="1.6">
+        <circle cx="30" cy="30" r="21"/><path d="M7 26Q10 10 26 7M34 53Q50 50 53 34"/>
+        <path d="M12 12 30 21 48 12 39 30 48 48 30 39 12 48 21 30Z"/>
+      </g>
+      <path fill="url(#glint)" fill-rule="evenodd" d="M30 0 37 23 60 30 37 37 30 60 23 37 0 30 23 23ZM30 16 25 30 30 44 35 30Z"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3C9 10 8 11 1 13c7 1 8 2 9 10 2-8 3-9 10-10-7-2-8-3-10-10Z"/><path d="M19 1v7m-3.5-3.5h7m-3 13v4m-2-2h4"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4v15c3 0 7 0 10 2 3-2 7-2 10-2V4c-3 0-7 0-10 2v15"/><path d="M5 8q2 0 4 1m-4 3q2 0 4 1m6-4q2-1 4-1m-4 5q2-1 4-1"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6m3-3v6l4 2"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M2 7h4m5 0h11M2 17h11m5 0h4"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="cards" viewBox="0 0 24 24"><rect x="8" y="3" width="13" height="18" rx="2"/><path d="m5 5-2 .5a1.5 1.5 0 0 0-1 2L5 19m7-7h5m-2.5-2.5v5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="m16 4 4 4M4 16l-1 5 5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0Z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="gem" viewBox="0 0 56 56">
+      <path fill="var(--dark)" d="m28 0 8 18 18 10-18 9-8 19-9-19L1 28l18-9Z" stroke="#fff" stroke-width="1.6"/>
+      <path fill="var(--mid)" d="M28 4v24L20 20ZM4 28h24L20 36Zm24 0v24l8-16Zm0 0h24L36 20Z"/>
+      <path fill="var(--light)" d="m28 5 8 15-8 8Zm0 23L4 28l16-8Zm0 0 24 0-16 8Zm0 0v23l-8-15Z"/>
+      <path fill="white" d="m28 13 4 11 11 4-11 4-4 11-4-11-11-4 11-4Z"/>
+      <path fill="var(--mid)" d="m45 4 2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM9 36l1.5 4.5L15 42l-4.5 1.5L9 48l-1.5-4.5L3 42l4.5-1.5Z"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="scene" aria-hidden="true"><div id="lights"></div></div>
+<img id="vortex" hidden alt="" src="assets/vortex.webp">
+<img id="horizon" hidden alt="" src="assets/horizon.webp">
+<div class="home">
+  <header>
+    <div class="brand"><svg><use href="#compass"/></svg>星愿物语</div>
+    <nav aria-label="游戏菜单">
+      <button class="active" aria-current="page" id="homeTab"><svg><use href="#spark"/></svg>祈愿</button>
+      <button id="gallery"><svg><use href="#book"/></svg>卡牌图鉴</button>
+      <button id="log"><svg><use href="#history"/></svg>抽卡记录</button>
+    </nav>
+    <div class="utilities">
+      <button class="circle" id="volume" aria-label="关闭音效"><svg><use href="#sound"/></svg></button>
+      <button class="circle" id="fullscreen" aria-label="全屏"><svg><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="banner">
+      <div class="ornament"><i></i>常驻祈愿<i></i></div>
+      <h1>星海回响</h1>
+      <div class="subtitle">ECHOES OF THE STARS</div>
+      <div id="featured" aria-label="卡池角色预览"></div>
+      <div id="guarantee"></div>
+      <div class="summons">
+        <button class="wish blue" data-draw="1"><svg><use href="#gem"/></svg>单次祈愿</button>
+        <button class="wish gold" data-draw="10"><svg><use href="#gem"/></svg>十连祈愿</button>
+      </div>
+    </div>
+    <button id="heroName"></button>
+  </main>
+  <footer>
+    <div class="tools">
+      <button id="rates"><svg><use href="#sliders"/></svg>概率设置</button>
+      <button id="custom"><svg><use href="#cards"/></svg>自定义卡牌</button>
+    </div>
+    <div class="stats">
+      <span>累计祈愿 <strong id="total">0</strong> 次</span>
+      <label><input id="quick" type="checkbox">跳过动画</label>
+    </div>
+  </footer>
+</div>
+<dialog id="panel" aria-labelledby="panelTitle"></dialog>
+<dialog id="reveal" aria-label="祈愿结果"></dialog>
+<div id="notice" role="status"></div>
+<script src="engine.js"></script>
+<script src="wish.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
